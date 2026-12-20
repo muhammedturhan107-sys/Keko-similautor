@@ -1,0 +1,48 @@
+name: Keko APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kaynak kodunu al
+        uses: actions/checkout@v4
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Java kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: ZIP'i aç ve web dosyalarını hazırla
+        run: |
+          mkdir -p source www
+          unzip -q keko_v2.zip -d source
+          cp source/index.html www/
+          cp -r source/js source/shaders source/fps source/bikes source/models www/
+          if [ -d source/lib ]; then cp -r source/lib www/; fi
+          cp source/package.json .
+          cp source/capacitor.config.json .
+      - name: Capacitor Android projesini oluştur
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+          sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
+      - name: Debug APK derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: APK artifact yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: keko-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
