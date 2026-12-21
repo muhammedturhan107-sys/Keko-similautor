@@ -1,0 +1,10 @@
+paper.jar
+eula.txt
+logs/
+plugins/*.jar
+backups/
+world*/
+lobby_*/
+*.log
+PLUGIN_INSTALL_REPORT.json
+__pycache__/
