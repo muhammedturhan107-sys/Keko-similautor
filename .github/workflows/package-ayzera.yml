@@ -33,7 +33,9 @@ jobs:
           echo "Downloaded JAR files:"
           find plugins -maxdepth 1 -type f -name '*.jar' -printf '%f\n' | sort
           echo "Total JAR count:"
-          find plugins -maxdepth 1 -type f -name '*.jar' | wc -l
+          COUNT=$(find plugins -maxdepth 1 -type f -name '*.jar' | wc -l)
+          echo "$COUNT"
+          test "$COUNT" -gt 0
       - name: Create ZIP including downloaded JAR files
         run: |
           cd AYZERA-SMP
