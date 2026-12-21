@@ -21,11 +21,11 @@ jobs:
           test -f AYZERA-SMP/README_TR.md
           test -f AYZERA-SMP/setup.sh
           test -f AYZERA-SMP/start.sh
-          python3 -m py_compile AYZERA-SMP/install_plugins.py
+          python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("AYZERA-SMP/install_plugins.py").read_text())'
       - name: Create ZIP
         run: |
           cd AYZERA-SMP
-          zip -r ../AYZERA-SMP-1.21.11.zip . -x "plugins/*.jar" "paper.jar" "worlds/*" "backups/*"
+          zip -r ../AYZERA-SMP-1.21.11.zip . -x "plugins/*.jar" "paper.jar" "worlds/*" "backups/*" "__pycache__/*"
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
