@@ -7,29 +7,11 @@ PLUGIN_DIR=os.path.join(ROOT,"plugins")
 os.makedirs(PLUGIN_DIR, exist_ok=True)
 API="https://api.modrinth.com/v2"
 SLUGS=[
- "essentialsx","vault","placeholderapi","worldedit","worldguard",
- "coreprotect","chunky","spark","viaversion","viabackwards","geyser","floodgate",
- "multiverse-core","multiverse-portals","citizens","decent-holograms","betterrtp",
- "discordsrv","plan","bluemap","squaremap","litebans","maintenance","skinsrestorer",
- "protocolib","packetevents","grimac","superbvote","jobs-reborn","mcmmo",
- "economyshopgui","auctionhouse","excellentcrates","excellentshop","interactivechat",
- "ajleaderboards","brewery","chestshop","crazyauctions","crazycrates","drivebackupv2",
- "farmcontrol","harbor","head-database","imageframe","inventoryrollbackplus",
- "libertybans","lwc-extended","marriage-master","minepacks","motd","mycommand",
- "nuvotifier","openinv","oreannouncer","playerwarps","protocollib","quickshop-hikari",
- "serverrestorer","shopkeepers","sleep-most","skript","staffplus","supervanish",
- "trade-system","ultimateclaims","vaultunlocked","viarewind","voicechat","worldguardextra",
- "axgraves","beautifiedchat","betterteams","bungeeguard","chatcontrol",
- "commandpanels","conditional-events","deathmessages","deluxemenus","duels",
- "fastasyncworldedit","floodgate","geyser","griefprevention","gsit","huskclaims",
- "huskhomes","husksync","husktowns","itemjoin","itemsadder","joincommands",
- "libreforge","minimotd","multiverse-inventories","mythicmobs",
- "nightcore","oraxen","playerpoints","plugmanx","premiumvanish","protocolize",
- "quests","rankup","realisticseasons","reflections","revive","rtp",
- "serverselectorx","sethome","simplevoicechat","skript-reflect","slimefun",
- "towny","tradeplus","ultimateautorestart","ultracosmetics",
- "vanish","viarewind","votingplugin","wildchests","worldborder","xconomy",
- "zauctionhouse","zmenu","zpermissions"
+ "essentialsx","placeholderapi","worldedit","worldguard","coreprotect",
+ "chunky","spark","viaversion","viabackwards","geyser","floodgate",
+ "multiverse-core","multiverse-portals","discordsrv","plan","bluemap",
+ "squaremap","skinsrestorer","packetevents","grimac","superbvote",
+ "griefprevention","gsit","skript","towny"
 ]
 def get(url):
     req=urllib.request.Request(url,headers={"User-Agent":"AYZERA-SMP/1.0 (plugin compatibility installer)"})
