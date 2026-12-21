@@ -7,7 +7,7 @@ PLUGIN_DIR=os.path.join(ROOT,"plugins")
 os.makedirs(PLUGIN_DIR, exist_ok=True)
 API="https://api.modrinth.com/v2"
 SLUGS=[
- "luckperms","essentialsx","vault","placeholderapi","tab","worldedit","worldguard",
+ "essentialsx","vault","placeholderapi","worldedit","worldguard",
  "coreprotect","chunky","spark","viaversion","viabackwards","geyser","floodgate",
  "multiverse-core","multiverse-portals","citizens","decent-holograms","betterrtp",
  "discordsrv","plan","bluemap","squaremap","litebans","maintenance","skinsrestorer",
@@ -27,7 +27,7 @@ SLUGS=[
  "nightcore","oraxen","playerpoints","plugmanx","premiumvanish","protocolize",
  "quests","rankup","realisticseasons","reflections","revive","rtp",
  "serverselectorx","sethome","simplevoicechat","skript-reflect","slimefun",
- "tablist","towny","tradeplus","ultimateautorestart","ultracosmetics",
+ "towny","tradeplus","ultimateautorestart","ultracosmetics",
  "vanish","viarewind","votingplugin","wildchests","worldborder","xconomy",
  "zauctionhouse","zmenu","zpermissions"
 ]
@@ -43,10 +43,9 @@ for slug in SLUGS:
     seen.add(slug)
     try:
         project=get(f"{API}/project/{urllib.parse.quote(slug)}")
-        categories=set(project.get("categories") or []) | set(project.get("additional_categories") or [])
-        plugin_platforms={"paper","bukkit","spigot","purpur","folia"}
-        if project.get("project_type")!="mod" or not (categories & plugin_platforms):
-            skipped.append((slug,"Modrinth projesi Paper/Bukkit/Spigot plugin kategorisinde değil")); continue
+        loaders=set(project.get("loaders") or [])
+        if project.get("project_type") not in {"mod","plugin"} or not (loaders & {"paper","bukkit","spigot","purpur","folia"}):
+            skipped.append((slug,"Modrinth projesi Paper/Bukkit/Spigot sunucu eklentisi değil")); continue
         if project.get("server_side")=="unsupported":
             skipped.append((slug,"Sunucu tarafı desteklenmiyor")); continue
         license_id=(project.get("license") or {}).get("id")
