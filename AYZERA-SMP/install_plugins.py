@@ -23,7 +23,7 @@ SLUGS=[
  "commandpanels","conditional-events","deathmessages","deluxemenus","duels",
  "fastasyncworldedit","floodgate","geyser","griefprevention","gsit","huskclaims",
  "huskhomes","husksync","husktowns","itemjoin","itemsadder","joincommands",
- "libreforge","luckperms","minimotd","multiverse-inventories","mythicmobs",
+ "libreforge","minimotd","multiverse-inventories","mythicmobs",
  "nightcore","oraxen","playerpoints","plugmanx","premiumvanish","protocolize",
  "quests","rankup","realisticseasons","reflections","revive","rtp",
  "serverselectorx","sethome","simplevoicechat","skript-reflect","slimefun",
