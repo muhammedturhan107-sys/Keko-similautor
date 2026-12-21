@@ -43,8 +43,12 @@ for slug in SLUGS:
     seen.add(slug)
     try:
         project=get(f"{API}/project/{urllib.parse.quote(slug)}")
-        if project.get("project_type")!="plugin":
-            skipped.append((slug,"Modrinth proje türü plugin değil")); continue
+        categories=set(project.get("categories") or []) | set(project.get("additional_categories") or [])
+        plugin_platforms={"paper","bukkit","spigot","purpur","folia"}
+        if project.get("project_type")!="mod" or not (categories & plugin_platforms):
+            skipped.append((slug,"Modrinth projesi Paper/Bukkit/Spigot plugin kategorisinde değil")); continue
+        if project.get("server_side")=="unsupported":
+            skipped.append((slug,"Sunucu tarafı desteklenmiyor")); continue
         license_id=(project.get("license") or {}).get("id")
         if not license_id:
             skipped.append((slug,"Açık lisans kimliği bulunamadı")); continue
