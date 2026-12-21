@@ -31,8 +31,9 @@ for slug in SLUGS:
         if project.get("server_side")=="unsupported":
             skipped.append((slug,"Sunucu tarafı desteklenmiyor")); continue
         license_id=(project.get("license") or {}).get("id")
-        if not license_id:
-            skipped.append((slug,"Açık lisans kimliği bulunamadı")); continue
+        redistributable={"GPL-3.0-only","GPL-3.0-or-later","LGPL-3.0-only","LGPL-3.0-or-later","MIT","BSD-3-Clause","Apache-2.0","AGPL-3.0-only","AGPL-3.0-or-later","Artistic-2.0"}
+        if license_id not in redistributable:
+            skipped.append((slug,"Yeniden dağıtım izni doğrulanamayan lisans: "+str(license_id))); continue
         params=urllib.parse.urlencode({
             "game_versions": json.dumps(["1.21.11"]),
             "loaders": json.dumps(["paper"])
