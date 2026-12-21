@@ -1,0 +1,35 @@
+name: Package AYZERA SMP
+on:
+  push:
+    branches:
+      - feature/ayzera-smp-server-pack
+    paths:
+      - "AYZERA-SMP/**"
+      - ".github/workflows/package-ayzera.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate package files
+        run: |
+          test -f AYZERA-SMP/README_TR.md
+          test -f AYZERA-SMP/setup.sh
+          test -f AYZERA-SMP/start.sh
+          python3 -m py_compile AYZERA-SMP/install_plugins.py
+      - name: Create ZIP
+        run: |
+          cd AYZERA-SMP
+          zip -r ../AYZERA-SMP-1.21.11.zip . -x "plugins/*.jar" "paper.jar" "worlds/*" "backups/*"
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AYZERA-SMP-1.21.11
+          path: AYZERA-SMP-1.21.11.zip
+          if-no-files-found: error
+          retention-days: 30
